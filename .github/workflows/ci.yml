@@ -1,8 +1,15 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
 jobs:
-  test:
+  skill-tests:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,3 +21,19 @@ jobs:
         with:
           name: skill
           path: dist/skill.zip
+
+  factory:
+    permissions:
+      contents: read
+    uses: stuartpa/copilot-plugins-factory/.github/workflows/plugin-ci.yml@main
+    with:
+      skill_dir: skill/3h-7dof
+
+  release:
+    needs: [skill-tests, factory]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+    uses: stuartpa/copilot-plugins-factory/.github/workflows/plugin-release.yml@main
+    with:
+      skill_dir: skill/3h-7dof
