@@ -1,0 +1,6 @@
+name: 3h-7dof
+display_name: 3H/7DOF Strategy Steward
+version: 0.1.0
+skill_dir: skill/3h-7dof
+repo: stuartpa/3h-7dof
+description: Steward a collaborative Three Horizons and Seven Degrees of Freedom strategy workspace.
