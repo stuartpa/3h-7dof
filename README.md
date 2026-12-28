@@ -22,9 +22,11 @@ Every idea lands in a cell. The coverage report shows which cells are thin and w
 
 ## Install
 
-1. Download `skill.zip` from the latest CI run or build it: `python tools/build_skill_zip.py` (writes `dist/skill.zip`).
-2. In Microsoft Copilot: **Plugins > Add > Upload**, then choose the ZIP (or `skill/3h-7dof/SKILL.md` alone). Skills require Microsoft Copilot (Premium).
+1. Download the versioned ZIP from the [latest release](https://github.com/stuartpa/3h-7dof/releases/latest).
+2. In Microsoft Copilot: **Plugins > Add > Upload**, then choose the ZIP. Skills require Microsoft Copilot (Premium).
 3. Create a Copilot Workspace, invite your authors and contributors, and add your source material.
+
+To upgrade, remove the existing skill in Copilot **Plugins**, refresh and confirm it is gone. Upload the new ZIP once, refresh and confirm exactly one entry is present and enabled; then start a new chat and ask `3h-7dof what version are you?`.
 
 ## Use
 
